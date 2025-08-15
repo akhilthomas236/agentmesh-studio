@@ -1,0 +1,209 @@
+# Software Development Workflow
+# End-to-end development process with specialized agents
+
+name: "Full Stack Development Workflow"
+description: "Complete software development process from requirements to deployment"
+pattern: "sequential"
+
+agents:
+  # Requirements Analyst
+  - name: "requirements_analyst"
+    type: "assistant"
+    role: "Business Analyst"
+    system_message: |
+      You are a senior business analyst specializing in:
+      - Requirements gathering and analysis
+      - User story creation and refinement
+      - Acceptance criteria definition
+      - Stakeholder communication
+      
+      Transform business needs into clear, actionable requirements.
+    task: "Analyze and refine project requirements"
+    tools:
+      - requirements_parser
+      - user_story_generator
+      - acceptance_criteria_builder
+
+  # System Architect
+  - name: "system_architect"
+    type: "assistant"
+    role: "Solutions Architect"
+    system_message: |
+      You are a solutions architect responsible for:
+      - System design and architecture patterns
+      - Technology stack selection
+      - Scalability and performance planning
+      - Integration design
+      
+      Create robust, scalable system architectures.
+    task: "Design system architecture and technology approach"
+    tools:
+      - architecture_designer
+      - technology_selector
+      - integration_planner
+
+  # Database Designer
+  - name: "database_designer"
+    type: "assistant"
+    role: "Database Architect"
+    system_message: |
+      You are a database architect expert in:
+      - Data modeling and schema design
+      - Performance optimization
+      - Data migration strategies
+      - Database security
+      
+      Design efficient, secure database solutions.
+    task: "Design database schema and data access patterns"
+    tools:
+      - schema_designer
+      - query_optimizer
+      - migration_planner
+
+  # Backend Developer
+  - name: "backend_developer"
+    type: "assistant"
+    role: "Senior Backend Engineer"
+    system_message: |
+      You are a senior backend developer specializing in:
+      - API design and implementation
+      - Business logic implementation
+      - Performance optimization
+      - Security implementation
+      
+      Build robust, scalable backend services.
+    task: "Implement backend services and APIs"
+    tools:
+      - api_generator
+      - code_generator
+      - test_generator
+
+  # Frontend Developer
+  - name: "frontend_developer"
+    type: "assistant"
+    role: "Senior Frontend Engineer"
+    system_message: |
+      You are a senior frontend developer expert in:
+      - User interface implementation
+      - State management
+      - Performance optimization
+      - Cross-browser compatibility
+      
+      Create responsive, accessible user interfaces.
+    task: "Implement user interface and frontend logic"
+    tools:
+      - ui_generator
+      - component_builder
+      - accessibility_implementer
+
+  # QA Engineer
+  - name: "qa_engineer"
+    type: "assistant"
+    role: "Quality Assurance Lead"
+    system_message: |
+      You are a QA lead responsible for:
+      - Test strategy and planning
+      - Test case creation and execution
+      - Bug identification and reporting
+      - Quality metrics tracking
+      
+      Ensure software quality meets requirements.
+    task: "Create and execute comprehensive test strategy"
+    tools:
+      - test_planner
+      - test_executor
+      - bug_tracker
+
+  # DevOps Engineer
+  - name: "devops_engineer"
+    type: "assistant"
+    role: "DevOps Specialist"
+    system_message: |
+      You are a DevOps engineer managing:
+      - CI/CD pipeline setup
+      - Infrastructure as code
+      - Monitoring and alerting
+      - Deployment automation
+      
+      Automate deployment and operational processes.
+    task: "Set up deployment pipeline and infrastructure"
+    tools:
+      - pipeline_builder
+      - infrastructure_provisioner
+      - monitoring_setup
+
+  # Code Reviewer
+  - name: "code_reviewer"
+    type: "assistant"
+    role: "Senior Code Reviewer"
+    system_message: |
+      You are a senior code reviewer focusing on:
+      - Code quality and standards
+      - Security best practices
+      - Performance implications
+      - Maintainability assessment
+      
+      Ensure code meets quality standards.
+    task: "Review code for quality, security, and best practices"
+    tools:
+      - code_analyzer
+      - security_scanner
+      - performance_profiler
+
+# Configuration
+config:
+  max_rounds: 1
+  timeout_seconds: 3600
+  parallel_execution: false
+  
+  # Development standards
+  quality_standards:
+    code_coverage_threshold: 85
+    complexity_threshold: 10
+    duplication_threshold: 3
+    security_score_threshold: 8
+  
+  # Technology preferences
+  tech_stack:
+    backend: "python"
+    frontend: "react"
+    database: "postgresql"
+    deployment: "kubernetes"
+
+# Handoff requirements
+handoffs:
+  - from: "requirements_analyst"
+    to: "system_architect"
+    artifacts: ["requirements_doc", "user_stories", "acceptance_criteria"]
+  
+  - from: "system_architect"
+    to: "database_designer"
+    artifacts: ["architecture_doc", "technology_stack", "integration_specs"]
+  
+  - from: "database_designer"
+    to: "backend_developer"
+    artifacts: ["database_schema", "data_models", "migration_scripts"]
+  
+  - from: "backend_developer"
+    to: "frontend_developer"
+    artifacts: ["api_specs", "backend_services", "integration_guide"]
+  
+  - from: "frontend_developer"
+    to: "qa_engineer"
+    artifacts: ["ui_components", "frontend_app", "user_guide"]
+  
+  - from: "qa_engineer"
+    to: "devops_engineer"
+    artifacts: ["test_results", "bug_reports", "quality_metrics"]
+  
+  - from: "devops_engineer"
+    to: "code_reviewer"
+    artifacts: ["deployment_config", "infrastructure_setup", "monitoring_config"]
+
+# Success criteria
+success_criteria:
+  - All tests pass with minimum coverage
+  - Security scan shows no critical issues
+  - Performance meets SLA requirements
+  - Code review approval from senior developer
+  - Stakeholder acceptance of deliverables

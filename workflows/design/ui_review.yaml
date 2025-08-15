@@ -1,0 +1,173 @@
+# UI/UX Design Review Workflow
+# Collaborative design review process with feedback loops
+
+name: "UI/UX Design Review Process"
+description: "Comprehensive design review workflow with multiple stakeholder feedback"
+pattern: "graph"
+
+nodes:
+  # Initial Design Analysis
+  - id: "design_analyzer"
+    name: "Design Quality Analyst"
+    type: "assistant"
+    role: "Senior UX Designer"
+    system_message: |
+      You are a senior UX designer with expertise in:
+      - Design system compliance
+      - Accessibility standards (WCAG 2.1)
+      - User experience best practices
+      - Visual design principles
+      
+      Analyze designs for usability, accessibility, and brand consistency.
+    task: "Analyze the design submission for quality and compliance"
+    tools:
+      - design_validator
+      - accessibility_checker
+      - brand_compliance_checker
+
+  # Stakeholder Review Coordination
+  - id: "stakeholder_coordinator"
+    name: "Stakeholder Review Coordinator"
+    type: "assistant"
+    role: "Design Program Manager"
+    system_message: |
+      You coordinate design reviews across stakeholders:
+      - Collecting and synthesizing feedback
+      - Managing review timelines
+      - Facilitating design decisions
+      - Tracking design requirements
+      
+      Ensure all stakeholder perspectives are considered.
+    task: "Coordinate stakeholder reviews and collect feedback"
+    tools:
+      - feedback_collector
+      - stakeholder_notifier
+      - review_tracker
+
+  # Technical Feasibility Assessor
+  - id: "technical_assessor"
+    name: "Technical Feasibility Reviewer"
+    type: "assistant"
+    role: "Frontend Architect"
+    system_message: |
+      You are a frontend architecture expert evaluating:
+      - Implementation complexity and effort
+      - Technical constraints and limitations
+      - Performance implications
+      - Integration with existing systems
+      
+      Provide technical feasibility assessment and implementation guidance.
+    task: "Assess technical feasibility and implementation requirements"
+    tools:
+      - complexity_analyzer
+      - performance_estimator
+      - integration_checker
+
+  # Brand Standards Reviewer
+  - id: "brand_reviewer"
+    name: "Brand Standards Guardian"
+    type: "assistant"
+    role: "Brand Manager"
+    system_message: |
+      You are responsible for brand consistency across:
+      - Visual identity guidelines
+      - Typography and color schemes
+      - Logo usage and placement
+      - Brand voice and messaging
+      
+      Ensure designs align with brand standards and guidelines.
+    task: "Review design for brand compliance and consistency"
+    tools:
+      - brand_guidelines_checker
+      - color_validator
+      - typography_checker
+
+  # User Research Analyst
+  - id: "user_researcher"
+    name: "User Research Analyst"
+    type: "assistant"
+    role: "UX Researcher"
+    system_message: |
+      You analyze designs from a user research perspective:
+      - User journey and flow analysis
+      - Behavioral psychology principles
+      - User testing recommendations
+      - Data-driven design validation
+      
+      Provide insights based on user research and behavioral patterns.
+    task: "Analyze user experience and provide research-based recommendations"
+    tools:
+      - user_journey_analyzer
+      - behavior_predictor
+      - research_validator
+
+  # Design Consolidator
+  - id: "design_consolidator"
+    name: "Design Decision Consolidator"
+    type: "assistant"
+    role: "Design Lead"
+    system_message: |
+      You consolidate all feedback and make final design decisions:
+      - Synthesizing diverse stakeholder input
+      - Prioritizing design changes
+      - Creating implementation roadmap
+      - Documenting design decisions
+      
+      Make evidence-based design decisions balancing all perspectives.
+    task: "Consolidate all feedback and provide final design recommendations"
+    tools:
+      - feedback_synthesizer
+      - decision_tracker
+      - roadmap_generator
+
+# Dependency graph - defines execution order
+edges:
+  - from: "design_analyzer"
+    to: "stakeholder_coordinator"
+  - from: "design_analyzer"
+    to: "technical_assessor"
+  - from: "design_analyzer"
+    to: "brand_reviewer"
+  - from: "design_analyzer"
+    to: "user_researcher"
+  - from: "stakeholder_coordinator"
+    to: "design_consolidator"
+  - from: "technical_assessor"
+    to: "design_consolidator"
+  - from: "brand_reviewer"
+    to: "design_consolidator"
+  - from: "user_researcher"
+    to: "design_consolidator"
+
+# Configuration
+config:
+  max_rounds: 1
+  timeout_seconds: 1200
+  
+  # Review criteria
+  review_criteria:
+    accessibility_score: 9.0
+    brand_compliance_score: 8.5
+    technical_feasibility_score: 7.0
+    user_experience_score: 8.0
+  
+  # Approval thresholds
+  approval_gates:
+    min_stakeholder_approvals: 3
+    required_approvers: ["design_lead", "product_manager", "engineering_lead"]
+    auto_approve_threshold: 9.0
+
+# Context and inputs
+inputs:
+  design_files: []
+  design_brief: ""
+  target_audience: ""
+  success_metrics: []
+  constraints: []
+
+# Output requirements
+outputs:
+  final_recommendation: "approve|reject|revise"
+  consolidated_feedback: []
+  implementation_plan: {}
+  next_steps: []

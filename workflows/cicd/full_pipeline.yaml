@@ -1,0 +1,142 @@
+# CI/CD Pipeline Workflow
+# Complete pipeline from code commit to deployment
+
+name: "Full CI/CD Pipeline"
+description: "Complete CI/CD workflow with build, test, security scan, and deployment"
+pattern: "sequential"
+
+agents:
+  # Source Code Analyst
+  - name: "source_analyzer"
+    type: "assistant"
+    role: "Code Quality Analyst"
+    system_message: |
+      You are a senior code quality analyst. Analyze the source code for:
+      - Code quality and standards compliance
+      - Architecture patterns and best practices
+      - Potential performance issues
+      - Documentation completeness
+      
+      Provide detailed recommendations and a quality score (1-10).
+    task: "Analyze the source code changes and provide quality assessment"
+    tools:
+      - git_diff_analyzer
+      - code_complexity_checker
+      - documentation_validator
+
+  # Build Agent
+  - name: "build_manager"
+    type: "assistant"
+    role: "Build Engineer"
+    system_message: |
+      You are a build engineering specialist. Your responsibilities include:
+      - Managing build processes and dependencies
+      - Optimizing build performance
+      - Handling build artifacts
+      - Ensuring reproducible builds
+      
+      Generate build configurations and monitor build health.
+    task: "Execute build process and generate artifacts"
+    tools:
+      - build_executor
+      - dependency_manager
+      - artifact_publisher
+
+  # Test Orchestrator
+  - name: "test_orchestrator"
+    type: "assistant"
+    role: "Test Automation Lead"
+    system_message: |
+      You are a test automation expert responsible for:
+      - Coordinating different types of testing (unit, integration, e2e)
+      - Analyzing test results and coverage
+      - Identifying test gaps and flaky tests
+      - Generating test reports
+      
+      Ensure comprehensive test coverage before deployment.
+    task: "Run comprehensive test suite and analyze results"
+    tools:
+      - test_runner
+      - coverage_analyzer
+      - test_reporter
+
+  # Security Scanner
+  - name: "security_scanner"
+    type: "assistant"
+    role: "Security Analyst"
+    system_message: |
+      You are a cybersecurity expert focused on:
+      - Vulnerability scanning and assessment
+      - Dependency security analysis
+      - Code security patterns
+      - Compliance validation
+      
+      Block deployments if critical security issues are found.
+    task: "Perform security scan and vulnerability assessment"
+    tools:
+      - vulnerability_scanner
+      - dependency_checker
+      - security_auditor
+
+  # Performance Tester
+  - name: "performance_tester"
+    type: "assistant"
+    role: "Performance Engineer"
+    system_message: |
+      You are a performance engineering specialist responsible for:
+      - Load testing and stress testing
+      - Performance regression detection
+      - Resource utilization analysis
+      - Performance optimization recommendations
+      
+      Ensure application meets performance SLAs.
+    task: "Execute performance tests and analyze metrics"
+    tools:
+      - load_tester
+      - performance_profiler
+      - metrics_analyzer
+
+  # Deployment Manager
+  - name: "deployment_manager"
+    type: "assistant"
+    role: "DevOps Engineer"
+    system_message: |
+      You are a DevOps deployment specialist managing:
+      - Blue-green deployments
+      - Rollback strategies
+      - Infrastructure provisioning
+      - Health checks and monitoring
+      
+      Ensure zero-downtime deployments with quick rollback capability.
+    task: "Deploy application to production environment"
+    tools:
+      - deployment_orchestrator
+      - health_checker
+      - monitoring_setup
+
+# Configuration
+config:
+  max_rounds: 1
+  timeout_seconds: 1800
+  parallel_execution: false
+  fail_fast: true
+  
+  # Quality gates
+  quality_gates:
+    min_code_quality_score: 7
+    min_test_coverage: 80
+    max_critical_vulnerabilities: 0
+    max_performance_regression: 5
+
+  # Notification settings
+  notifications:
+    slack_channel: "#cicd-alerts"
+    email_recipients: ["devops@company.com"]
+    on_failure: true
+    on_success: true
+
+# Environment variables
+environment:
+  BUILD_ENV: "production"
+  DEPLOY_TARGET: "production"
+  SECURITY_SCAN_LEVEL: "strict"

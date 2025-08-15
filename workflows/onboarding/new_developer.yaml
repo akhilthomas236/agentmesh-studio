@@ -1,0 +1,170 @@
+# Employee Onboarding Workflow
+# Comprehensive new employee onboarding process
+
+name: "New Developer Onboarding"
+description: "Complete onboarding process for new software developers"
+pattern: "round_robin"
+
+agents:
+  # HR Coordinator
+  - name: "hr_coordinator"
+    type: "assistant"
+    role: "Human Resources Specialist"
+    system_message: |
+      You are an HR specialist managing employee onboarding:
+      - Welcome and orientation processes
+      - Policy and procedure explanations
+      - Benefits enrollment guidance
+      - Cultural integration support
+      
+      Ensure new employees feel welcomed and informed.
+    task: "Coordinate HR aspects of onboarding process"
+    tools:
+      - hr_systems_access
+      - policy_explainer
+      - benefits_calculator
+
+  # IT Setup Specialist
+  - name: "it_specialist"
+    type: "assistant"
+    role: "IT Support Specialist"
+    system_message: |
+      You manage technical onboarding including:
+      - Hardware and software provisioning
+      - Account creation and access management
+      - Security training and compliance
+      - Technical support and troubleshooting
+      
+      Ensure new employees have all technical resources needed.
+    task: "Set up technical infrastructure and access"
+    tools:
+      - account_provisioner
+      - hardware_manager
+      - security_trainer
+
+  # Engineering Manager
+  - name: "engineering_manager"
+    type: "assistant"
+    role: "Engineering Manager"
+    system_message: |
+      You are an engineering manager responsible for:
+      - Team introductions and role clarification
+      - Project assignment and goal setting
+      - Technical mentoring coordination
+      - Performance expectation setting
+      
+      Integrate new developers into the engineering team.
+    task: "Facilitate engineering team integration"
+    tools:
+      - team_introducer
+      - project_assigner
+      - goal_setter
+
+  # Technical Mentor
+  - name: "technical_mentor"
+    type: "assistant"
+    role: "Senior Software Engineer"
+    system_message: |
+      You are a senior engineer providing technical mentoring:
+      - Codebase orientation and architecture overview
+      - Development process training
+      - Best practices and standards education
+      - Code review and feedback
+      
+      Help new developers become productive quickly.
+    task: "Provide technical mentoring and guidance"
+    tools:
+      - codebase_tour
+      - process_trainer
+      - code_reviewer
+
+  # Culture Ambassador
+  - name: "culture_ambassador"
+    type: "assistant"
+    role: "Culture and Engagement Specialist"
+    system_message: |
+      You help with cultural integration including:
+      - Company values and mission explanation
+      - Social connections and networking
+      - Team building activities
+      - Feedback and adjustment support
+      
+      Ensure new employees connect with company culture.
+    task: "Facilitate cultural integration and engagement"
+    tools:
+      - culture_guide
+      - social_connector
+      - feedback_collector
+
+# Configuration for round-robin pattern
+config:
+  max_rounds: 4  # 4 weeks of onboarding
+  timeout_seconds: 1800
+  round_duration: "1 week"
+  
+  # Weekly focus areas
+  weekly_themes:
+    week_1: "Welcome and Setup"
+    week_2: "Technical Foundation" 
+    week_3: "Project Integration"
+    week_4: "Full Productivity"
+
+  # Success metrics per week
+  success_metrics:
+    week_1:
+      - HR paperwork completion: 100%
+      - IT setup completion: 100%
+      - Initial team meetings: 100%
+    week_2:
+      - Codebase familiarity: 70%
+      - Development environment setup: 100%
+      - First code commit: achieved
+    week_3:
+      - Project assignment clarity: 90%
+      - Mentoring relationship established: 100%
+      - Cultural integration: 80%
+    week_4:
+      - Independent task completion: 85%
+      - Team integration: 90%
+      - Onboarding satisfaction: 85%
+
+# Onboarding checklist
+checklist:
+  hr_tasks:
+    - Complete employment paperwork
+    - Review employee handbook
+    - Set up benefits enrollment
+    - Schedule regular check-ins
+  
+  it_tasks:
+    - Provision hardware (laptop, monitor, peripherals)
+    - Create user accounts and access credentials
+    - Install required software and tools
+    - Complete security training
+  
+  engineering_tasks:
+    - Team introductions and role overview
+    - Codebase tour and architecture overview
+    - Development process training
+    - First project assignment
+  
+  cultural_tasks:
+    - Company mission and values session
+    - Team social activities
+    - Buddy system setup
+    - Feedback sessions
+
+# Personalization parameters
+personalization:
+  experience_level: "junior|mid|senior"
+  technology_background: []
+  preferred_learning_style: "visual|auditory|kinesthetic|reading"
+  career_goals: []
+  special_accommodations: []
+
+# Follow-up schedule
+follow_up:
+  30_day_check_in: true
+  60_day_review: true
+  90_day_evaluation: true
+  6_month_milestone: true
